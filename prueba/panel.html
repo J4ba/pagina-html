@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel usuario - LogistNav</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Barra de navegación -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="home.html">
+                <img src="static/img/logo.png" alt="Logo" height="40" class="d-inline-block me-2 logo-img">
+                LogistNav
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" 
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="calculadora.html">Calculadora</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reportes.html">Reportes</a>
+                    </li>
+                </ul>
+                
+                <!-- Elementos de navegación dinámicos según estado de sesión -->
+                <ul class="navbar-nav" id="dynamic-nav-items">
+                    <!-- JavaScript cargará los elementos aquí -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <br>
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <div class="container profile-container">
+            <div class="profile-header text-center">
+                <h1>Mi Perfil</h1>
+                <p class="lead">Configura tu información personal y preferencias.</p>
+            </div>
+            
+            <div class="row">
+                <!-- Sidebar con opciones -->
+                <div class="col-md-4 mb-4">
+                    <div class="profile-sidebar">
+                        <div class="text-center mb-4">
+                            <img src="https://ui-avatars.com/api/?name=Usuario+Ejemplo&background=000&color=fff&size=120" alt="Foto de perfil" class="profile-img mb-3">
+                            <h4>Usuario Ejemplo</h4>
+                            <p class="text-muted">usuario@ejemplo.com</p>
+                            <div class="mb-3">
+                                <button class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-camera me-1"></i>Cambiar foto
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <nav class="nav flex-column">
+                            <a class="panel-nav-link active" href="#" data-tab="perfil">
+                                <i class="bi bi-person"></i>Mi Perfil
+                            </a>
+                            <a class="panel-nav-link" href="#" data-tab="configuracion">
+                                <i class="bi bi-gear"></i>Configuración
+                            </a>
+                            <a class="panel-nav-link" href="#" data-tab="historial">
+                                <i class="bi bi-clock-history"></i>Historial
+                            </a>
+                            <hr>
+                            <a class="panel-nav-link text-danger" href="#" id="logout-link">
+                                <i class="bi bi-box-arrow-right"></i>Cerrar sesión
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+                
+                <!-- Contenido del panel -->
+                <div class="col-md-8">
+                    <div class="profile-content">
+
+                        <!-- Pestaña Mi Perfil -->
+                        <div id="perfil" class="tab-pane active">
+                            <h3 class="mb-4">Información Personal</h3>
+                            
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                Establece tu nombre, biografía y otra información pública.
+                            </div>
+                            
+                            <form>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">Nombre</label>
+                                        <input type="text" class="form-control" id="firstName" value="Usuario">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Apellido</label>
+                                        <input type="text" class="form-control" id="lastName" value="Ejemplo">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="displayName" class="form-label">Nombre público</label>
+                                    <input type="text" class="form-control" id="displayName" value="Usuario Ejemplo">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="email" value="usuario@ejemplo.com">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="bio" class="form-label">Acerca de mí</label>
+                                    <textarea class="form-control" id="bio" rows="4">Especialista en logística portuaria con experiencia en cálculo de costos de estadía para buques comerciales y especiales.</textarea>
+                                </div>
+                                
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="hideProfile">
+                                    <label class="form-check-label" for="hideProfile">
+                                        Ocultar mi perfil público. Esto evitará que tu perfil y foto aparezcan en cualquier sitio.
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                            </form>
+                        </div>
+                        
+                        <!-- Pestaña Configuración -->
+                        <div id="configuracion" class="tab-pane active">
+                            <h3 class="mb-4">Configuración de la Cuenta</h3>
+                            
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    Preferencias de notificaciones
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="notifEmail" checked>
+                                        <label class="form-check-label" for="notifEmail">
+                                            Notificaciones por correo electrónico
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="notifCalc" checked>
+                                        <label class="form-check-label" for="notifCalc">
+                                            Alertas de cálculos completados
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="notifReport">
+                                        <label class="form-check-label" for="notifReport">
+                                            Reportes mensuales
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    Seguridad
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="currentPassword" class="form-label">Contraseña actual</label>
+                                        <input type="password" class="form-control" id="currentPassword">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="newPassword" class="form-label">Nueva contraseña</label>
+                                        <input type="password" class="form-control" id="newPassword">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="confirmPassword" class="form-label">Confirmar nueva contraseña</label>
+                                        <input type="password" class="form-control" id="confirmPassword">
+                                    </div>
+                                    <button type="button" class="btn btn-primary">Cambiar contraseña</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pestaña Historial -->
+                        <div id="historial" class="tab-pane active">
+                            <h3 class="mb-4">Historial de Actividad</h3>
+                            
+                            <div class="card mb-4">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <span>Últimos cálculos</span>
+                                    <button class="btn btn-sm btn-outline-primary">Exportar</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="list-group">
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">Cálculo para buque comercial</h6>
+                                                <small>Hace 2 horas</small>
+                                            </div>
+                                            <p class="mb-1">Buque: "Santa María" - Puerto: Callao</p>
+                                            <small>Costo total: $12,450.00</small>
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">Cálculo para buque de pasajeros</h6>
+                                                <small>Hace 1 día</small>
+                                            </div>
+                                            <p class="mb-1">Buque: "Pacific Dream" - Puerto: Valparaíso</p>
+                                            <small>Costo total: $8,720.00</small>
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">Cálculo para buque especial</h6>
+                                                <small>Hace 3 días</small>
+                                            </div>
+                                            <p class="mb-1">Buque: "Cargo Master" - Puerto: Balboa</p>
+                                            <small>Costo total: $15,300.00</small>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    Reportes generados
+                                </div>
+                                <div class="card-body">
+                                    <div class="list-group">
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">Reporte mensual - Agosto 2025</h6>
+                                                <small>Hace 1 semana</small>
+                                            </div>
+                                            <p class="mb-1">Resumen de todos los cálculos del mes</p>
+                                            <small class="text-primary">Descargar PDF</small>
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">Reporte trimestral - Q2 2025</h6>
+                                                <small>Hace 1 mes</small>
+                                            </div>
+                                            <p class="mb-1">Análisis comparativo del segundo trimestre</p>
+                                            <small class="text-primary">Descargar PDF</small>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <br>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light pt-5 pb-4">
+        <div class="container text-md-left">
+            <div class="row text-md-left">
+
+                <!-- Columna 1: Sobre LogistNav -->
+                <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+                    <h6 class="text-uppercase mb-4 fw-bold">LogistNav</h6>
+                    <p>
+                    Plataforma digital para el cálculo y gestión de costos portuarios. 
+                    Ayudamos a empresas navieras y operadores a optimizar procesos 
+                    con transparencia y eficiencia.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Navegación -->
+                <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                    <h6 class="text-uppercase mb-4 fw-bold">Navegación</h6>
+                    <p><a href="home.html" class="text-light">Home</a></p>
+                    <p><a href="calculadora.html" class="text-light">Calculadora</a></p>
+                    <p><a href="reportes.html" class="text-light">Reportes</a></p>
+                    <p><a href="contacto.html" class="text-light">Contacto</a></p>
+                </div>
+
+                <!-- Columna 3: Contacto -->
+                <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+                    <h6 class="text-uppercase mb-4 fw-bold">Contacto</h6>
+                    <p><i class="bi bi-geo-alt-fill"></i> Av. Costanera 1234, Valparaíso, Chile</p>
+                    <p><i class="bi bi-envelope-fill"></i> contacto@logistnav.com</p>
+                    <p><i class="bi bi-telephone-fill"></i> +56 9 1234 5678</p>
+                </div>
+
+                <!-- Columna 4: Redes sociales -->
+                <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+                    <h6 class="text-uppercase mb-4 fw-bold">Síguenos</h6>
+                    <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-light me-3"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-light me-3"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="text-light"><i class="bi bi-linkedin"></i></a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="container text-center mt-4">
+            <p>&copy; 2025 LogistNav. Todos los derechos reservados.</p>
+            <img src="static/img/logo.png" alt="Logo" height="40" class="rounded mx-auto d-block">
+        </div>
+    </footer>
+
+    <!-- JavaScript para el panel -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Panel cargado correctamente');
+            
+            // Manejar el cierre de sesión
+            const logoutLink = document.getElementById('logout-link');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.setItem('userLoggedIn', 'false');
+                    window.location.href = 'inicioseccion.html';
+                });
+            }
+            
+            // Función para cambiar entre pestañas
+            function cambiarPestaña(pestañaId) {
+                console.log('Cambiando a pestaña:', pestañaId);
+                
+                // Ocultar todas las pestañas
+                const todasLasPestañas = document.querySelectorAll('.tab-pane');
+                todasLasPestañas.forEach(function(pane) {
+                    pane.style.display = 'none';
+                    pane.classList.remove('active');
+                });
+                
+                // Mostrar solo la pestaña seleccionada
+                const pestañaActiva = document.getElementById(pestañaId);
+                if (pestañaActiva) {
+                    pestañaActiva.style.display = 'block';
+                    pestañaActiva.classList.add('active');
+                }
+                
+                // Quitar la clase active de todos los enlaces
+                const todosLosEnlaces = document.querySelectorAll('.panel-nav-link');
+                todosLosEnlaces.forEach(function(link) {
+                    link.classList.remove('active');
+                });
+                
+                // Agregar la clase active al enlace clickeado
+                const enlaceActivo = document.querySelector('[data-tab="' + pestañaId + '"]');
+                if (enlaceActivo) {
+                    enlaceActivo.classList.add('active');
+                }
+            }
+            
+            // Agregar event listeners a los enlaces de navegación
+            const enlacesNavegacion = document.querySelectorAll('.panel-nav-link[data-tab]');
+            enlacesNavegacion.forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabId = this.getAttribute('data-tab');
+                    cambiarPestaña(tabId);
+                });
+            });
+            
+            // Configurar estado inicial al cargar la página
+            function inicializarPestañas() {
+                // Ocultar todas las pestañas
+                const todasLasPestañas = document.querySelectorAll('.tab-pane');
+                todasLasPestañas.forEach(function(pane) {
+                    pane.style.display = 'none';
+                });
+                
+                // Mostrar solo la primera pestaña
+                const primeraPestaña = document.querySelector('.tab-pane');
+                if (primeraPestaña) {
+                    primeraPestaña.style.display = 'block';
+                    primeraPestaña.classList.add('active');
+                }
+                
+                // Activar el primer enlace de navegación
+                const primerEnlace = document.querySelector('.panel-nav-link[data-tab]');
+                if (primerEnlace) {
+                    primerEnlace.classList.add('active');
+                }
+            }
+            
+            // Inicializar las pestañas
+            inicializarPestañas();
+            
+            // Verificación de sesión
+            const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+            if (!isLoggedIn) {
+                window.location.href = 'inicioseccion.html';
+            }
+        });
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript para manejar la barra de navegación -->
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
